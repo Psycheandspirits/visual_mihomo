@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Visual Mihomo · 代理面板</title>
+  <link rel="stylesheet" href="./panel.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wordmark"><span class="glyph" aria-hidden="true">VM</span> Visual Mihomo</div>
+    <div class="local">Windows · 本机访问</div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div><p class="eyebrow">01 / 控制台</p><h1 id="title">代理控制台</h1><p id="core-status" role="status">正在检查 Mihomo…</p></div>
+      <div class="controls"><strong>Windows 系统代理</strong><button id="proxy" type="button" disabled>正在检查…</button><p id="proxy-status"></p><button id="stop" class="quiet" type="button">停止并恢复系统代理</button></div>
+    </section>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <p id="selection-warning" class="notice" role="status" hidden></p>
+    <div class="telemetry" aria-label="实时流量">
+      <div><span>下载速率</span><strong id="down">--</strong></div>
+      <div><span>上传速率</span><strong id="up">--</strong></div>
+      <div><span>核心重启次数</span><strong id="restarts">0</strong></div>
+      <div id="trace" class="trace" aria-hidden="true"></div>
+    </div>
+    <nav aria-label="面板导航">
+      <button aria-pressed="true" data-view="groups">代理组</button><button aria-pressed="false" data-view="connections">连接</button><button aria-pressed="false" data-view="rules">规则</button><button aria-pressed="false" data-view="logs">日志</button><button aria-pressed="false" data-view="tools">工具</button><button aria-pressed="false" data-view="assets">配置与备份</button>
+    </nav>
+    <section class="deck" id="groups"><h2>代理组</h2><p class="muted">选择节点立即切换并保存，也可以单独测试节点或整个代理组。</p><div id="group-list" class="group-list"></div></section>
+    <section class="deck" id="connections" hidden><div class="section-title"><h2>连接</h2><button id="refresh-connections">刷新</button></div><div id="connection-list"></div></section>
+    <section class="deck" id="rules" hidden><h2>规则</h2><input id="rule-search" type="search" placeholder="筛选规则" aria-label="筛选规则"><div id="rule-list"></div></section>
+    <section class="deck" id="logs" hidden><h2>实时日志</h2><pre id="log-list" aria-label="Mihomo 实时日志"></pre></section>
+    <section class="deck" id="tools" hidden><h2>核心工具</h2><div class="toolbar"><button data-action="reload">重载配置</button><button data-action="flush">清空 DNS 与 Fake-IP 缓存</button><button data-action="geo">更新 GEO 数据</button><button data-action="restart">重启核心</button><label>路由模式 <select id="mode"><option value="rule">规则</option><option value="global">全局</option><option value="direct">直连</option></select></label></div></section>
+      <section class="deck" id="assets" hidden inert>
+      <h2>配置与备份</h2>
+      <p class="muted">导入不会打断当前连接。确认启用配置或恢复 GEO 后，请停止服务并重新运行 <code>visual-mihomo</code>。</p>
+      <div class="asset-grid">
+        <article class="asset-card">
+          <h3>订阅配置</h3>
+          <p class="muted">仅支持完整的 Clash / Mihomo YAML。链接中的令牌不会出现在面板结果或终端日志中。</p>
+          <form id="profile-link-form" class="asset-form">
+            <label for="profile-url">HTTPS 订阅链接</label>
+            <input id="profile-url" type="password" inputmode="url" placeholder="https://…" maxlength="4096" autocomplete="off" spellcheck="false" required>
+            <button type="submit">下载并校验</button>
+          </form>
+          <form id="profile-file-form" class="asset-form">
+            <label for="profile-file">本地 YAML 文件</label>
+            <input id="profile-file" type="file" accept=".yaml,.yml" required>
+            <button type="submit">导入并校验</button>
+          </form>
+          <div class="asset-state">
+            <p id="profile-state" role="status">正在读取导入状态…</p>
+            <button id="activate-profile" type="button" disabled>下次启动时启用</button>
+          </div>
+          <p id="profile-feedback" class="asset-feedback" role="status" hidden></p>
+        </article>
+        <article class="asset-card">
+          <h3>GEO 数据</h3>
+          <p class="muted">备份只包含 GEO 数据和校验清单，不包含订阅、日志或代理设置。</p>
+          <form id="geo-backup-form" class="asset-form">
+            <label for="geo-backup-dir">备份到（已存在的本地目录）</label>
+            <input id="geo-backup-dir" placeholder="D:\Backups" maxlength="1024" autocomplete="off" spellcheck="false" required>
+            <button type="submit">创建备份</button>
+          </form>
+          <form id="geo-restore-form" class="asset-form">
+            <label for="geo-restore-dir">从备份子目录恢复</label>
+            <input id="geo-restore-dir" placeholder="包含 geo-manifest.json 的目录" maxlength="1024" autocomplete="off" spellcheck="false" required>
+            <button type="submit">校验并安排恢复</button>
+          </form>
+          <p id="geo-state" role="status"></p>
+          <p id="geo-feedback" class="asset-feedback" role="status" hidden></p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer>Visual Mihomo <span>本机控制面板</span></footer>
+  <script type="module" src="./panel.ts"></script>
+</body>
+</html>

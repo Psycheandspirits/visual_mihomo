@@ -1,0 +1,11 @@
+node_modules/
+dist/
+/geo-backup/
+visual-mihomo-geo-*/
+*.exe
+*.log
+*.tmp
+.env
+.env.*
+*.yaml
+*.yml
